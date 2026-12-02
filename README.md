@@ -1,5 +1,25 @@
 # Sistema de control bancario
 
+## Acceso al código
+
+**Repositorio público:** <https://github.com/santiparis/sistema-control-bancario>
+
+El repositorio es de acceso libre: no hace falta una cuenta de GitHub ni
+pedir permiso.
+
+Para descargar el código:
+
+1. Abrí el link del repositorio.
+2. Hacé clic en el botón verde **Code** y elegí **Download ZIP**.
+3. Descomprimí el archivo en una carpeta de tu computadora (por ejemplo,
+   `Documentos\bancos`) y seguí los pasos de instalación de abajo.
+
+Si tenés Git instalado, también podés clonarlo:
+
+```powershell
+git clone https://github.com/santiparis/sistema-control-bancario.git
+```
+
 ## Descripción
 
 Simulación en Python de un sistema de control de liquidez bancaria para la
