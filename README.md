@@ -8,8 +8,10 @@ y la respuesta son la razón entre las reservas y los depósitos del banco,
 expresada como porcentaje.
 
 El modelo usa realimentación unitaria directa, sin un elemento de medición
-separado. Cada paso representa un día y aplica una acción proporcional por
-umbral: dentro de la banda de error configurada, el controlador no actúa.
+separado. La simulación actualiza el sistema cada hora y el gráfico expresa el
+tiempo en días. Al cierre de cada día se comprueba el requisito mínimo de R/D.
+El controlador aplica una acción proporcional por umbral: dentro de la banda
+de error configurada, no actúa.
 
 ## Instalación y ejecución en Windows
 
@@ -80,22 +82,43 @@ python simulacion.py
 ```
 
 En el menú inicial configurá la referencia, la respuesta inicial y la banda de
-error. La ganancia del controlador está fijada en `Kp = 0,35 1/día` para
-simplificar el uso. Durante la simulación podés pausar, reanudar, cambiar la
+error. La ganancia mantiene el ajuste diario equivalente a `Kp = 0,9 1/día`,
+repartido entre los 24 pasos horarios. La simulación avanza una hora cada 100
+milisegundos. Durante la simulación podés pausar, reanudar, cambiar la
 referencia, volver al menú o salir. El gráfico muestra la respuesta respecto
-del tiempo, la referencia y sus bandas de error.
+del tiempo en días, la referencia y sus bandas de error.
 
 El botón **Inyectar perturbación** permite simular una corrida bancaria
 (reducción de reservas), un ingreso de depósitos (que reduce R/D), un aporte de
-reservas o un ajuste personalizado con signo. La magnitud se expresa en puntos
-porcentuales de la razón R/D y el evento queda marcado en el gráfico. Son
-perturbaciones didácticas aplicadas directamente a la razón; no representan
-una simulación contable de los saldos individuales.
+reservas o un ajuste personalizado con signo. Además, se puede elegir la forma
+temporal:
 
-La ganancia fija `Kp = 0,35 1/día` está dentro del rango estable del modelo
-discreto de un día. La banda es una tolerancia ilustrativa configurable en
-puntos porcentuales; no representa por sí misma una tolerancia normativa del
-BCRA.
+- **Impulso:** aplica la magnitud seleccionada una sola vez en la hora actual.
+- **Escalón:** mantiene una variación constante cada hora durante la duración.
+- **Rampa:** aumenta linealmente cada hora hasta alcanzar la magnitud diaria
+  al final de la duración.
+- **Exponencial:** crece desde cero y acelera gradualmente hasta la magnitud
+  diaria máxima al final de la duración.
+
+Al aceptar, la señal empieza en la hora actual y se evalúa junto con el control
+en cada paso horario. Escalón, rampa y exponencial son señales sostenidas y no
+una serie de impulsos diarios. Para estas formas, la magnitud representa el
+cambio diario en puntos porcentuales de R/D y se reparte entre las 24 horas;
+el impulso aplica su magnitud completa una sola vez. La simulación aproxima
+estas señales continuas con muestras horarias. Los eventos quedan marcados en
+el gráfico. Son perturbaciones didácticas aplicadas directamente a la razón;
+no representan una simulación contable de los saldos individuales.
+
+Al cierre de cada día se verifica que la respuesta sea al menos el 95% de la
+referencia. Si queda por debajo, el gráfico marca el día con una línea y una
+etiqueta roja **FALLA**. El porcentaje de desfase se calcula respecto de la
+referencia: `(referencia - respuesta) / referencia * 100`. Si la referencia es
+cero, no se genera falla.
+
+La ganancia diaria equivalente `Kp = 0,9 1/día` se reparte en 24 pasos
+horarios, manteniendo el ajuste diario y evitando sobrecorrección. La banda es
+una tolerancia ilustrativa configurable en puntos porcentuales; no representa
+por sí misma una tolerancia normativa del BCRA.
 
 ## Integrantes
 
