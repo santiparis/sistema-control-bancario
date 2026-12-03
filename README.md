@@ -102,8 +102,11 @@ python simulacion.py
 ```
 
 En el menú inicial configurá la referencia, la respuesta inicial y la banda de
-error. La ganancia mantiene el ajuste diario equivalente a `Kp = 0,9 1/día`,
-repartido entre los 24 pasos horarios. La simulación avanza una hora cada 100
+error. La ganancia del controlador está fijada para corregir el 95 % del error 
+en un día. Como el control actúa cada hora, la ganancia horaria se calcula como
+1 − (1 − 0,95)^(1/24) ≈ 0,117: cada hora el error fuera de la banda se multiplica 
+por 0,883, y al cabo de 24 horas queda el 5 % del error inicial. 
+La simulación avanza una hora cada 100
 milisegundos. Durante la simulación podés pausar, reanudar, cambiar la
 referencia, volver al menú o salir. El gráfico muestra la respuesta respecto
 del tiempo en días, la referencia y sus bandas de error.
@@ -135,10 +138,9 @@ etiqueta roja **FALLA**. El porcentaje de desfase se calcula respecto de la
 referencia: `(referencia - respuesta) / referencia * 100`. Si la referencia es
 cero, no se genera falla.
 
-La ganancia diaria equivalente `Kp = 0,9 1/día` se reparte en 24 pasos
-horarios, manteniendo el ajuste diario y evitando sobrecorrección. La banda es
-una tolerancia ilustrativa configurable en puntos porcentuales; no representa
-por sí misma una tolerancia normativa del BCRA.
+Con una ganancia horaria de 0,117 (menor que 1), el error disminuye sin oscilar
+y sin sobrecorrección. La banda es una tolerancia ilustrativa configurable en
+puntos porcentuales; no representa por sí misma una tolerancia normativa del BCRA.
 
 ## Integrantes
 
