@@ -104,7 +104,7 @@ python simulacion.py
 En el menú inicial configurá la referencia, la respuesta inicial y la banda de
 error. La ganancia del controlador está fijada para corregir el 95 % del error 
 en un día. Como el control actúa cada hora, la ganancia horaria se calcula como
-1 − (1 − 0,95)^(1/24) ≈ 0,117: cada hora el error fuera de la banda se multiplica 
+`1 − (1 − 0,95)^(1/24) ≈ 0,117`: cada hora el error fuera de la banda se multiplica 
 por 0,883, y al cabo de 24 horas queda el 5 % del error inicial. 
 La simulación avanza una hora cada 100
 milisegundos. Durante la simulación podés pausar, reanudar, cambiar la
